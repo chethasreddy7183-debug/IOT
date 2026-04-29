@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoT Sensor Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="background-animation"></div>
+  
+  <div class="container">
+    <header class="header">
+      <h1><i class="fa-solid fa-microchip"></i> IoT Sensor Dashboard</h1>
+      <div class="status-indicator">
+        <span id="connection-status" class="dot disconnected"></span>
+        <span id="status-text">Connecting...</span>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <!-- Temp 1 Card -->
+      <div class="card glass">
+        <div class="card-icon temp-icon">
+          <i class="fa-solid fa-temperature-half"></i>
+        </div>
+        <div class="card-content">
+          <h3>Temperature 1</h3>
+          <div class="value-container">
+            <span class="value" id="val-temp1">--</span>
+            <span class="unit">°C</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Temp 2 Card -->
+      <div class="card glass">
+        <div class="card-icon temp-icon">
+          <i class="fa-solid fa-temperature-half"></i>
+        </div>
+        <div class="card-content">
+          <h3>Temperature 2</h3>
+          <div class="value-container">
+            <span class="value" id="val-temp2">--</span>
+            <span class="unit">°C</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avg Temp Card -->
+      <div class="card glass highlight-card">
+        <div class="card-icon avg-temp-icon">
+          <i class="fa-solid fa-temperature-arrow-up"></i>
+        </div>
+        <div class="card-content">
+          <h3>Average Temp</h3>
+          <div class="value-container">
+            <span class="value" id="val-avgtemp">--</span>
+            <span class="unit">°C</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Humidity Card -->
+      <div class="card glass">
+        <div class="card-icon humidity-icon">
+          <i class="fa-solid fa-droplet"></i>
+        </div>
+        <div class="card-content">
+          <h3>Humidity</h3>
+          <div class="value-container">
+            <span class="value" id="val-humidity">--</span>
+            <span class="unit">%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buzzer Card -->
+      <div class="card glass buzzer-card" id="buzzer-card">
+        <div class="card-icon buzzer-icon" id="buzzer-icon">
+          <i class="fa-solid fa-bell"></i>
+        </div>
+        <div class="card-content">
+          <h3>Buzzer Status</h3>
+          <div class="value-container">
+            <span class="value buzzer-text" id="val-buzzer">OFF</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Firebase Compat Libraries (Works without a local server) -->
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
